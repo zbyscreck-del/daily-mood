@@ -1,0 +1,5 @@
+{
+  "name": "CBT Mood Tracker",
+  "description": "A mobile-first mood tracking application based on David Burns' CBT methodology, featuring daily self-assessments and history tracking.",
+  "requestFramePermissions": []
+}

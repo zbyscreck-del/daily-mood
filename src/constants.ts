@@ -1,0 +1,133 @@
+import { TestConfig, TestId } from './types';
+
+export const LIKERT_SCALE = [
+  { value: 0, label: '完全不' },
+  { value: 1, label: '有点' },
+  { value: 2, label: '比较' },
+  { value: 3, label: '非常' },
+  { value: 4, label: '极度' },
+];
+
+export const TESTS: TestConfig[] = [
+  {
+    id: TestId.DEPRESSION,
+    name: '抑郁程度测评',
+    description: '评估近期的情绪低落、无助感及动力缺失情况。',
+    questions: [
+      { id: 1, text: '我感觉悲伤或郁闷' },
+      { id: 2, text: '我感觉沮丧或无望' },
+      { id: 3, text: '我感觉自卑，自觉低人一等或没有价值' },
+      { id: 4, text: '我感觉做事无动力' },
+      { id: 5, text: '我感觉生活中的快乐感和满足感下降' },
+    ],
+    scoring: [
+      { min: 0, max: 4, label: '没有抑郁 (No Depression)' },
+      { min: 5, max: 10, label: '正常但有情绪起伏 (Normal but unhappy)' },
+      { min: 11, max: 20, label: '轻度抑郁 (Mild Depression)' },
+      { min: 21, max: 30, label: '中度抑郁 (Moderate Depression)' },
+      { min: 31, max: 999, label: '重度抑郁 (Severe Depression)' },
+    ],
+  },
+  {
+    id: TestId.HAPPINESS,
+    name: '幸福程度测评',
+    description: '关注积极情绪、乐观态度及自我价值感。',
+    questions: [
+      { id: 1, text: '感觉快乐和幸福' },
+      { id: 2, text: '感觉充满希望，乐观' },
+      { id: 3, text: '自我价值感，自尊心强' },
+      { id: 4, text: '做事有动力、富有成效' },
+      { id: 5, text: '对生活感到满意' },
+    ],
+    scoring: [
+      { min: 0, max: 1, label: '不幸福 (Unhappy)' },
+      { min: 2, max: 3, label: '有点幸福 (A little happy)' },
+      { min: 4, max: 5, label: '有一些幸福 (Some happiness)' },
+      { min: 6, max: 10, label: '比较幸福 (Pretty happy)' },
+      { min: 11, max: 15, label: '很幸福 (Very happy)' },
+      { min: 16, max: 19, label: '非常幸福 (Extremely happy)' },
+      { min: 20, max: 999, label: '太棒了 (Perfect)' },
+    ],
+  },
+  {
+    id: TestId.ANGER,
+    name: '愤怒程度测评',
+    description: '检测易怒、挫败感及身体紧张程度。',
+    questions: [
+      { id: 1, text: '我感到恼火或心烦意乱' },
+      { id: 2, text: '我感到受挫或挫败' },
+      { id: 3, text: '我感到暴怒或极度气愤' },
+      { id: 4, text: '我有大喊大叫或骂人的冲动' },
+      { id: 5, text: '我感到身体紧绷或要爆发' },
+    ],
+    scoring: [
+      { min: 0, max: 0, label: '完全不生气 (Not angry at all)' },
+      { min: 1, max: 2, label: '有点愤怒 (A little angry)' },
+      { min: 3, max: 5, label: '有些愤怒 (Some anger)' },
+      { min: 6, max: 10, label: '比较愤怒 (Quite angry)' },
+      { min: 11, max: 15, label: '相当愤怒 (Very angry)' },
+      { min: 16, max: 20, label: '极度愤怒 (Furious)' },
+      { min: 21, max: 999, label: '极度愤怒 (Furious)' },
+    ],
+  },
+  {
+    id: TestId.RELATIONSHIP,
+    name: '人际关系满意度',
+    description: '评估信任、沟通、亲密度及冲突解决。',
+    questions: [
+      { id: 1, text: '我们之间有深厚的信任感' },
+      { id: 2, text: '我们能够坦诚有效地沟通' },
+      { id: 3, text: '我们之间有亲密的情感连接' },
+      { id: 4, text: '我们拥有共同的价值观和生活目标' },
+      { id: 5, text: '我们能建设性地解决冲突' },
+    ],
+    scoring: [
+      { min: 0, max: 10, label: '极度不满意 (Extremely dissatisfied)' },
+      { min: 11, max: 15, label: '非常不满意 (Very dissatisfied)' },
+      { min: 16, max: 20, label: '比较不满意 (Somewhat dissatisfied)' },
+      { min: 21, max: 25, label: '有点满意 (Good)' },
+      { min: 26, max: 28, label: '非常满意 (Very good)' },
+      { min: 29, max: 999, label: '完美 (Perfect)' },
+    ],
+  },
+  {
+    id: TestId.ADDICTION,
+    name: '成瘾程度/冲动测评',
+    description: '评估对成瘾物或行为的渴望与控制力。',
+    questions: [
+      { id: 1, text: '有时我会对成瘾物/行为产生渴望' },
+      { id: 2, text: '有时我心里会产生对成瘾物/行为的冲动' },
+      { id: 3, text: '有时我真的非常想接触成瘾物/行为' },
+      { id: 4, text: '有时我很难克制接触成瘾物/行为的强烈冲动' },
+      { id: 5, text: '有时我要与接触成瘾物/行为的诱惑作斗争' },
+    ],
+    scoring: [
+      { min: 0, max: 1, label: '完全没有成瘾困扰 (No addiction issue)' },
+      { min: 2, max: 5, label: '轻微成瘾倾向 (Mild)' },
+      { min: 6, max: 10, label: '中度成瘾倾向 (Moderate)' },
+      { min: 11, max: 15, label: '重度成瘾倾向 (Severe)' },
+      { min: 16, max: 20, label: '极度成瘾 (Extreme)' },
+      { min: 21, max: 999, label: '极度成瘾 (Extreme)' },
+    ],
+  },
+  {
+    id: TestId.WILLINGNESS,
+    name: '意愿测评',
+    description: '评估改变现状及参与治疗练习的意愿。',
+    questions: [
+      { id: 1, text: '我愿意在阅读本书/进行治疗的同时进行这些练习' },
+      { id: 2, text: '我即使心情不佳，也愿意进行这些练习' },
+      { id: 3, text: '我即使觉得没有希望或没有动力，也愿意进行这些练习' },
+      { id: 4, text: '我即使觉得难以承受或筋疲力尽，也愿意进行这些练习' },
+      { id: 5, text: '即使起步很难，我也愿意进行这些练习' },
+    ],
+    scoring: [
+      { min: 0, max: 0, label: '不愿意 (Unwilling)' },
+      { min: 1, max: 5, label: '有一点愿意 (A little willing)' },
+      { min: 6, max: 10, label: '比较愿意 (Comparatively willing)' },
+      { min: 11, max: 15, label: '非常愿意 (Very willing)' },
+      { min: 16, max: 19, label: '极为愿意 (Extremely willing)' },
+      { min: 20, max: 999, label: '太棒了 (Perfect willingness)' },
+    ],
+  },
+];
